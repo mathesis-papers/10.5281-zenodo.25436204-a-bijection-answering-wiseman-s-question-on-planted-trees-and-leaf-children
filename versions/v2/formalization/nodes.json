@@ -1,0 +1,226 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:oeis-a007562-parity-leaf-child:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "249a2bca7203560af182ff16b01b1d69b21aad8b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/249a2bca7203560af182ff16b01b1d69b21aad8b/D5/S3/Combinatorics/UnorderedTrees/A007562.lean"
+      },
+      "lineage": "collected:oeis-a007562-parity-leaf-child:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a007562-parity-leaf-child",
+      "scope": "in_scope",
+      "statement": "There is a size-preserving bijection $P_k\\to B_k$. It replaces the\ninitial path of up to $k$ vertices by a star on the same vertices and\napplies the rule recursively to the branches at the end of the path.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A bijection answering Wiseman's question on planted trees and leaf children",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a007562-parity-leaf-child"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:oeis-a007562-parity-leaf-child:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "249a2bca7203560af182ff16b01b1d69b21aad8b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/249a2bca7203560af182ff16b01b1d69b21aad8b/D5/S3/Combinatorics/UnorderedTrees/A007562.lean"
+      },
+      "lineage": "collected:oeis-a007562-parity-leaf-child:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a007562-parity-leaf-child",
+      "scope": "in_scope",
+      "statement": "For $n\\ge2$ the two literal counts in Wiseman's question agree. At\n$n=1$ they are $0$ and $1$, respectively. With $a(1)=1$, equality\nholds for every $n\\ge1$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A bijection answering Wiseman's question on planted trees and leaf children",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a007562-parity-leaf-child"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:oeis-a007562-parity-leaf-child:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "249a2bca7203560af182ff16b01b1d69b21aad8b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/249a2bca7203560af182ff16b01b1d69b21aad8b/D5/S3/Combinatorics/UnorderedTrees/A007562.lean"
+      },
+      "lineage": "collected:oeis-a007562-parity-leaf-child:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a007562-parity-leaf-child",
+      "scope": "in_scope",
+      "statement": "For each $k$, let $t_n$ count size-$n$ trees in $P_k$, and $r_n$ those\nwith trivial rooted automorphism group. Then\n\\[\n \\sum_{n\\ge1}t_n x^n=\\sum_{i=1}^{k-1}x^i+x^k\\prod_{m\\ge1}(1-x^m)^{-t_m},\n \\qquad\n \\sum_{n\\ge1}r_n x^n=\\sum_{i=1}^{k-1}x^i+x^k\\prod_{m\\ge1}(1+x^m)^{r_m}.\n\\]\nThese are the columns of A144018 and A316074 \\cite{shifts}. In\nparticular $t_{2k}$ and $r_{2k}$ count partitions of $k$ into arbitrary\nand distinct parts, respectively.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A bijection answering Wiseman's question on planted trees and leaf children",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a007562-parity-leaf-child"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:oeis-a007562-parity-leaf-child:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "249a2bca7203560af182ff16b01b1d69b21aad8b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/249a2bca7203560af182ff16b01b1d69b21aad8b/D5/S3/Combinatorics/UnorderedTrees/A007562.lean"
+      },
+      "lineage": "collected:oeis-a007562-parity-leaf-child:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a007562-parity-leaf-child",
+      "scope": "in_scope",
+      "statement": "At every internal vertex take the intersection of the child-type sets\nof its children, where a type is a rooted branch up to isomorphism.\nAll these intersections are empty exactly for $B_2$. Equivalently,\nthe branch codes at every internal vertex have collective gcd one.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A bijection answering Wiseman's question on planted trees and leaf children",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a007562-parity-leaf-child"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:oeis-a007562-parity-leaf-child:2:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "249a2bca7203560af182ff16b01b1d69b21aad8b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/249a2bca7203560af182ff16b01b1d69b21aad8b/D5/S3/Combinatorics/UnorderedTrees/A007562.lean"
+      },
+      "lineage": "collected:oeis-a007562-parity-leaf-child:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a007562-parity-leaf-child",
+      "scope": "in_scope",
+      "statement": "For plane trees counted by edges, requiring at least one or at most\none leaf child at each internal vertex gives the same series $G(z)$.\nFor $n>0$, $[z^n]G$ also counts dissections of a convex $(n+3)$-gon\nwithout triangular faces or diagonals incident to a fixed vertex.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A bijection answering Wiseman's question on planted trees and leaf children",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a007562-parity-leaf-child"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s6",
+      "contributor": null,
+      "identity": "collected:oeis-a007562-parity-leaf-child:2:s6",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "249a2bca7203560af182ff16b01b1d69b21aad8b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/249a2bca7203560af182ff16b01b1d69b21aad8b/D5/S3/Combinatorics/UnorderedTrees/A007562.lean"
+      },
+      "lineage": "collected:oeis-a007562-parity-leaf-child:s6",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a007562-parity-leaf-child",
+      "scope": "in_scope",
+      "statement": "For $m\\ge1$, plane trees with $m$ internal vertices, each with\nexactly one leaf child, number $\\binom{3m-2}{m-1}/m$\n(\\href{https://oeis.org/A006013/internal}{A006013} at $m-1$,\nCallan's comment of 20 August 2014).",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A bijection answering Wiseman's question on planted trees and leaf children",
+      "toolchain": null,
+      "version": 2,
+      "work": "oeis-a007562-parity-leaf-child"
+    }
+  ]
+}

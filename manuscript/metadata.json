@@ -1,0 +1,23 @@
+{
+  "id": "oeis-a007562-parity-leaf-child",
+  "revision": 2,
+  "problem_ids": [
+    "oeis-a007562-parity-leaf-child"
+  ],
+  "topic": "Wiseman's equality of the even-depth planted-tree and leaf-child counts",
+  "title": "A bijection answering Wiseman's question on planted trees and leaf children",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "Moving each positive even-depth vertex to its grandparent answers Gus Wiseman's question in Open Problems (OEIS Wiki revision 1666467, A007562 item) affirmatively for every positive size with the OEIS singleton convention. The literal planted count at size one is zero. We extend the bijection to all positive shifts of the Euler transform by replacing paths with sets of leaf children.",
+  "summary": "The Lean declarations classEquiv and result cover the two-step bijection and counts. Written proofs treat arbitrary positive shifts, rigid trees, local coprimality, plane trees and polygon dissections. Finite enumeration distinguishes the Dyck-path counts at semilength 11.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/249a2bca7203560af182ff16b01b1d69b21aad8b/D5/S3/Combinatorics/UnorderedTrees/A007562.lean"
+}

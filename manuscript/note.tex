@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A bijection answering Wiseman's question on planted trees and leaf children},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Rooted trees; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A bijection answering Wiseman's question on\\planted trees and leaf children}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Moving each positive even-depth vertex to its grandparent answers Gus
+Wiseman's question in \emph{Open Problems} (OEIS Wiki revision 1666467,
+A007562 item) affirmatively for every positive size with the OEIS
+singleton convention. The literal planted count at size one is zero.
+We extend the bijection to all positive shifts of the Euler transform
+by replacing paths with sets of leaf children.
+\end{abstract}
+
+\section{The question}
+Wiseman \cite{w} writes in his \emph{Open Problems} list,
+\begin{quote}
+Let $a(n)$ be the number of planted trees where non-root, non-leaf nodes
+an even distance from root are of degree 2. Let $b(n)$ be the number of
+unlabeled rooted trees with $n$ nodes in which every non-leaf node has
+at least one leaf. Is $a(n)=b(n)$ for all $n$?
+\end{quote}
+Here a leaf means an immediate leaf child. Trees are finite, rooted and
+unordered, up to root-preserving isomorphism. We count the plant as the
+root and measure depth in edges. The plant has exactly one child, and
+degree two at an internal non-root vertex means one child. Thus for $n\ge2$
+the first condition says precisely that every even-depth vertex has at
+most one child. We use this last formulation also for $n=1$. It admits
+the singleton as in the table of \cite{a}, where the first comment points
+out that there is no literal one-vertex planted tree.
+
+Wiseman already identified A007562 as the unordered counterpart of the
+leaf-child count in 2022 \cite[comments]{p}. The two counts also admit
+a generating-function comparison. Deleting the plant from a nonsingleton
+leaves a special Nystr\"om tree in the sense of Calvo and Sanz-Serna
+\cite[pp.~133, 137--138]{cs}. Vertices at odd original depths are fat,
+those at positive even depths meagre, and the coloring is forced.
+For their series $M(x)$, equation (3.3) gives, on setting $A=x+xM$,
+\[
+ A(x)=x+x^2\exp\left(\sum_{j\ge1} A(x^j)/j\right).
+\]
+This is the Euler shift tabulated in \cite[Table~I(b), row S32]{bs}.
+On the other side every vertex must be less than two edges from a
+descendant leaf, allowing distance zero. In the terminology of
+\cite[\S3.2, (13)]{gg}, the number of 2-protected vertices is zero.
+Removing one leaf at the root leaves the arbitrary multiset of branches
+that explains the same exponential. The following construction identifies
+the trees themselves.
+
+\section{A path at the root}
+Fix $k\ge1$. In the class $P_k$, branching (two or more children)
+is allowed only at depths congruent to $k-1$ modulo $k$.
+In $B_k$, every vertex with a non-leaf child must also have at least
+$k-1$ leaf children. A vertex with only leaf children may have any
+number of them. For instance, at $k=3$ a root with just one leaf
+child is allowed, but a root with one leaf and one non-leaf child is
+excluded.
+
+\begin{theorem}
+There is a size-preserving bijection $P_k\to B_k$. It replaces the
+initial path of up to $k$ vertices by a star on the same vertices and
+applies the rule recursively to the branches at the end of the path.
+\end{theorem}
+\begin{proof}
+Start at the root and follow the unique child until reaching a leaf
+or the $k$th vertex, whichever comes first. If the path has $j<k$
+vertices, it is the whole tree and gives a root with $j-1$ leaf
+children. Otherwise its last vertex carries a multiset of branches
+in $P_k$, since their roots have depth $k$. Keep the root, make the
+next $k-1$ vertices its leaf children, and attach the transformed
+branches directly to it. The resulting tree lies in $B_k$.
+
+Conversely, a root with fewer than $k-1$ leaf children must have no
+other children. Replace this star by the path of the same size.
+In all other cases remove $k-1$ copies of the leaf from the multiset of
+children. Make a path of $k$ vertices starting at the root and attach
+the inverse images of the remaining branches at its end. Removing a
+fixed number of identical copies leaves a unique multiset, even if
+more leaves remain. The two cases have disjoint images, and in the
+second case each branch is smaller than the tree. Induction therefore
+gives both inverse laws on isomorphism classes, including $k=1$ when
+the path consists just of the root.
+\end{proof}
+
+\begin{corollary}
+For $n\ge2$ the two literal counts in Wiseman's question agree. At
+$n=1$ they are $0$ and $1$, respectively. With $a(1)=1$, equality
+holds for every $n\ge1$.
+\end{corollary}
+\begin{proof}
+Take $k=2$. Then $B_2$ requires a leaf child at every internal vertex,
+including those whose children are all leaves. Each two-vertex path
+starts at an even depth. Its second vertex stays attached as a leaf,
+and that vertex's children move to their original grandparent.
+Conversely one can mark any leaf child at each internal vertex and
+move its siblings under it. Swaps of alternative marks are disjoint
+transpositions of sibling leaves and induce isomorphisms of the
+expanded trees. The singleton case follows from the root convention.
+\end{proof}
+
+\begin{corollary}
+For each $k$, let $t_n$ count size-$n$ trees in $P_k$, and $r_n$ those
+with trivial rooted automorphism group. Then
+\[
+ \sum_{n\ge1}t_n x^n=\sum_{i=1}^{k-1}x^i+x^k\prod_{m\ge1}(1-x^m)^{-t_m},
+ \qquad
+ \sum_{n\ge1}r_n x^n=\sum_{i=1}^{k-1}x^i+x^k\prod_{m\ge1}(1+x^m)^{r_m}.
+\]
+These are the columns of A144018 and A316074 \cite{shifts}. In
+particular $t_{2k}$ and $r_{2k}$ count partitions of $k$ into arbitrary
+and distinct parts, respectively.
+\end{corollary}
+\begin{proof}
+The short paths account for the initial sums. After a full path each
+branch type occurs with arbitrary multiplicity. For rigidity each
+branch must itself be rigid and no type may repeat, since a repeated
+pair can be interchanged. Conversely these restrictions fix every
+branch pointwise. Multiplying the corresponding formal series gives
+the products, which determine the coefficients successively. Through
+size $k$ each class contains just the path, so the coefficient of
+degree $k$ in each product counts the indicated partitions. At $k=2$
+these are the formulas for A007562 and A007560 \cite{a,shifts}.
+Taking the formal logarithm of the first product gives
+$\sum_{j,m\ge1}t_m x^{jm}/j$, explaining the exponential above.
+\end{proof}
+
+\section{Further interpretations}
+Give a leaf code $1$ and an internal vertex the product of the primes
+indexed by its children's codes, starting at prime $2$.
+\begin{corollary}
+At every internal vertex take the intersection of the child-type sets
+of its children, where a type is a rooted branch up to isomorphism.
+All these intersections are empty exactly for $B_2$. Equivalently,
+the branch codes at every internal vertex have collective gcd one.
+\end{corollary}
+\begin{proof}
+A leaf child contributes the empty set. Conversely, by induction every
+internal child already has a leaf child. If all children were internal,
+their sets would all contain the leaf type. This proves Wiseman's
+2018 suggestion \cite[comments]{a}. For the arithmetic version
+\cite{codes}, the primes record precisely the child types.
+Unique factorization recovers the child multiset recursively, so a
+common prime divisor is exactly a common type. In particular A316470
+consists of $1$ and the even numbers all of whose prime indices again
+belong to the class, since a leaf contributes the factor $2$.
+\end{proof}
+
+\begin{corollary}
+For plane trees counted by edges, requiring at least one or at most
+one leaf child at each internal vertex gives the same series $G(z)$.
+For $n>0$, $[z^n]G$ also counts dissections of a convex $(n+3)$-gon
+without triangular faces or diagonals incident to a fixed vertex.
+\end{corollary}
+\begin{proof}
+For the first class subtract the ordered lists with no leaf from
+all lists and add the singleton. For the second class, with series
+$H$, insert zero or one leaf between two possibly empty lists of
+non-leaves, using just one list in the zero case. Thus
+\[
+ G=1+\frac1{1-zG}-\frac1{1-z(G-1)},\qquad
+ H=D+zD^2,\quad D=\frac1{1-z(H-1)}.
+\]
+Clearing denominators in either case gives
+$Y(1+z-zY)^2=1+2z-zY$, which fixes every coefficient successively.
+This proves Callan's equality and the cubic in A143363 \cite{p}.
+The intersection argument above also works for ordered types.
+
+Put $R=zD$. Then $R=z+R^3/(1-R)$. This counts a single edge or a
+dissected polygon without triangular faces, with a base edge, by the
+number of other boundary edges (one for a single edge). Indeed the
+base face has at least three other sides, each supporting one such
+object in order. At the prescribed vertex the two incident sides
+must lie on a single face. Its remaining sides support a list of at
+least two objects with $n+1$ boundary edges in total. The desired
+series is therefore $R^2/(z(1-R))=G-1$, proving Saydam's observation
+\cite{p}.
+
+Write $Q=1+R$ and $L=z/(1-zG)$. Then $[z^{m-1}]Q$
+counts the objects of A046736 at $m\ge2$, with constant term one.
+The series $L$ counts plane trees by vertices with the at-most-one
+restriction lifted at the root (A049125 \cite{polygon}).
+Substitution of $z=R-R^3/(1-R)$ gives
+\[
+ zG=RQ,\quad L=Q^2-1-z,\qquad
+ G=1+LD=1+L+z(G-1)^2.
+\]
+Since $D=R/z$, these yield the three convolutions of Saydam in
+\cite{p} by coefficient extraction.
+\end{proof}
+
+\begin{corollary}
+For $m\ge1$, plane trees with $m$ internal vertices, each with
+exactly one leaf child, number $\binom{3m-2}{m-1}/m$
+(\href{https://oeis.org/A006013/internal}{A006013} at $m-1$,
+Callan's comment of 20 August 2014).
+\end{corollary}
+\begin{proof}
+Let $E$ count such nontrivial trees by internal vertices. The unique
+leaf splits the root's children into two lists of nontrivial trees.
+Thus $E=x/(1-E)^2$. Lagrange inversion gives
+$[x^m]E=[u^{m-1}](1-u)^{-2m}/m$, as claimed.
+\end{proof}
+
+\paragraph{A finite discrepancy.}
+Baril, Genestier and Kirgizov \cite[p.~10, after Table~4]{dyck}
+write that paths avoiding $DUD$ \emph{seem to correspond} to A007562.
+In their class start with the empty path and form $U\alpha D\beta$
+with $1+h(\alpha)\ge h(\beta)$, where $U,D$ are up and down steps
+and $h$ is maximum height. First return uniquely specifies the split.
+For semilength $n$ take the two smaller semilengths $i,n-1-i$
+for $0\le i<n$, form all such words, then discard those containing
+$DUD$. The counts for $n=1,\ldots,11$ are
+$1,1,1,2,3,6,10,20,36,72,136$.
+The last differs from $a(11)=137$ \cite{a}.
+
+\paragraph{Verification.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/249a2bca7203560af182ff16b01b1d69b21aad8b/D5/S3/Combinatorics/UnorderedTrees/A007562.lean}{Lean source},
+\texttt{classEquiv} gives the $k=2$ equivalence on rooted isomorphism
+classes represented on \texttt{Fin n}, and \texttt{result} gives both
+count equalities and the three singleton values in Corollary~2.
+The general theorem and further corollaries have written proofs.
+The accompanying \texttt{check\_trees.py} checks the inverse laws
+for $1\le k\le n\le12$, the local gcd condition through size 12,
+and the path enumeration through semilength 11.
+
+\begin{thebibliography}{10}
+\bibitem{w} G. Wiseman, \emph{Open Problems}, A007562 item,
+\href{https://oeis.org/wiki/User:Gus_Wiseman?oldid=1666467#Open_Problems}{OEIS Wiki, revision 1666467}, 26 August 2025.
+\bibitem{a} N. J. A. Sloane and contributors, \href{https://oeis.org/A007562/internal}{OEIS A007562}, revision 61. See the comments, formulas of M. Somos and I. Gutkovskiy, and \href{https://oeis.org/A007562/b007562.txt}{A. P. Heinz's table}.
+\bibitem{p} E. Deutsch and contributors, \href{https://oeis.org/A143363/internal}{OEIS A143363}, revision 67. Comments of D. Callan (2014), G. Wiseman (2022) and M. S. Saydam (2025), and formulas.
+\bibitem{cs} M. P. Calvo and J. M. Sanz-Serna,
+\href{https://doi.org/10.1007/BF01995113}{Order conditions for canonical Runge--Kutta--Nystr\"om methods}, BIT 32 (1992), 131--142.
+\bibitem{bs} M. Bernstein and N. J. A. Sloane,
+\href{https://doi.org/10.1016/0024-3795(94)00245-9}{Some canonical sequences of integers}, Linear Algebra Appl. 226--228 (1995), 57--72.
+\href{https://arxiv.org/abs/math/0205301}{arXiv:math/0205301}, p.~12.
+\bibitem{gg} B. Gittenberger, Z. Go\l\k{e}biewski, I. Larcher and M. Su\l kowska,
+Protection numbers in simply generated trees and P\'olya trees,
+\href{https://arxiv.org/abs/1904.03519v1}{arXiv:1904.03519v1} (2019), p.~10.
+\bibitem{shifts} OEIS, Euler and weigh shifts,
+\href{https://oeis.org/A144018/internal}{A144018} and \href{https://oeis.org/A316074/internal}{A316074}, definitions and diagonals, and \href{https://oeis.org/A007560/internal}{A007560}, identity trees.
+\bibitem{codes} G. Wiseman, \href{https://oeis.org/A316470/internal}{OEIS A316470}, definition and prime-index criterion (2018).
+\bibitem{polygon} OEIS, \href{https://oeis.org/A046736/internal}{A046736}, polygon dissections, and \href{https://oeis.org/A049125/internal}{A049125}, D. Callan's tree interpretation and M. S. Saydam's formulas.
+\bibitem{dyck} J.-L. Baril, R. Genestier and S. Kirgizov,
+\href{https://doi.org/10.1016/j.disc.2020.111995}{Pattern distributions in Dyck paths with a first return decomposition constrained by height},
+\href{https://arxiv.org/abs/1911.03119v2}{arXiv:1911.03119v2} (2020).
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

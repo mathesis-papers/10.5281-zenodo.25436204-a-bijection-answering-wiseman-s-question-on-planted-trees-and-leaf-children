@@ -1,0 +1,27 @@
+n  all-shapes  literal-planted  normalized  leaf-child  A007562
+ 1           1                0           1           1        1
+ 2           1                1           1           1        1
+ 3           2                1           1           1        1
+ 4           4                2           2           2        2
+ 5           9                3           3           3        3
+ 6          20                6           6           6        6
+ 7          48               10          10          10       10
+ 8         115               20          20          20       20
+ 9         286               36          36          36       36
+10         719               72          72          72       72
+11        1842              137         137         137      137
+12        4766              275         275         275      275
+Both inverse laws and the local gcd criterion hold on every enumerated shape.
+Shift counts for size 1 [1]
+Shift counts for size 2 [1, 1]
+Shift counts for size 3 [2, 1, 1]
+Shift counts for size 4 [4, 2, 1, 1]
+Shift counts for size 5 [9, 3, 2, 1, 1]
+Shift counts for size 6 [20, 6, 3, 2, 1, 1]
+Shift counts for size 7 [48, 10, 5, 3, 2, 1, 1]
+Shift counts for size 8 [115, 20, 8, 5, 3, 2, 1, 1]
+Shift counts for size 9 [286, 36, 14, 7, 5, 3, 2, 1, 1]
+Shift counts for size 10 [719, 72, 23, 12, 7, 5, 3, 2, 1, 1]
+Shift counts for size 11 [1842, 137, 40, 18, 11, 7, 5, 3, 2, 1, 1]
+Shift counts for size 12 [4766, 275, 69, 30, 16, 11, 7, 5, 3, 2, 1, 1]
+DUD avoidance at semilengths 1 through 11 [1, 1, 1, 2, 3, 6, 10, 20, 36, 72, 136]
