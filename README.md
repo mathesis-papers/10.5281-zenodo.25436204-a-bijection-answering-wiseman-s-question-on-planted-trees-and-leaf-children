@@ -5,13 +5,15 @@
 Moving each positive even-depth vertex to its grandparent answers Gus Wiseman's question in Open Problems (OEIS Wiki revision 1666467, A007562 item) affirmatively for every positive size with the OEIS singleton convention. The literal planted count at size one is zero. We extend the bijection to all positive shifts of the Euler transform by replacing paths with sets of leaf children.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25436205](https://doi.org/10.5281/zenodo.25436205)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25436204](https://doi.org/10.5281/zenodo.25436204)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [oeis-a007562-parity-leaf-child](https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a007562-parity-leaf-child?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A bijection answering Wiseman's question on planted trees and leaf children. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a007562-parity-leaf-child?version=2
+Haobo Ma, Wenlin Zhang (2026). A bijection answering Wiseman's question on planted trees and leaf children. Mathesis, version 2. https://doi.org/10.5281/zenodo.25436205
 
 ## Statement progress
 
